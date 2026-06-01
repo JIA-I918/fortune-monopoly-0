@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Fortune大富翁桌上遊戲">
+  <title>Fortune大富翁</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game">
+    <section class="board-table" aria-label="Fortune大富翁棋盤">
+      <div class="board" id="board">
+        <section class="center-area">
+          <div class="logo-badge">🎲</div>
+          <h1>Fortune大富翁</h1>
+
+          <div class="player-panel">
+            <div>
+              <span>目前角色</span>
+              <strong id="currentCharacter">🚗 跑車</strong>
+            </div>
+            <div>
+              <span>目前金額</span>
+              <strong id="money">$1,000</strong>
+            </div>
+            <div>
+              <span>目前回合</span>
+              <strong><b id="round">0</b>/20</strong>
+            </div>
+            <div>
+              <span>目前位置</span>
+              <strong id="position">0</strong>
+            </div>
+          </div>
+
+          <div class="records">
+            <span>最高金額：<b id="bestMoney">$1,000</b></span>
+            <span>最快通關：<b id="bestRound">尚未通關</b></span>
+          </div>
+
+          <div class="character-select" aria-label="選擇角色">
+            <button class="selected" data-character="🚗" data-name="跑車">🚗<span>跑車</span></button>
+            <button data-character="🚀" data-name="火箭">🚀<span>火箭</span></button>
+            <button data-character="🐱" data-name="貓咪">🐱<span>貓咪</span></button>
+            <button data-character="🤖" data-name="機器人">🤖<span>機器人</span></button>
+          </div>
+
+          <div class="dice-row">
+            <div class="dice-scene" aria-live="polite">
+              <div class="dice" id="dice">
+                <div class="face front">一</div>
+                <div class="face back">六</div>
+                <div class="face right">三</div>
+                <div class="face left">四</div>
+                <div class="face top">二</div>
+                <div class="face bottom">五</div>
+              </div>
+            </div>
+            <button class="roll-button" id="rollButton">擲骰子</button>
+            <button class="reset-button" id="resetButton">重新開始</button>
+          </div>
+
+          <p class="message" id="message">選擇角色後，按下擲骰子開始冒險！</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="popup hidden" id="cardPopup" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+    <div class="popup-card">
+      <span class="popup-icon" id="popupIcon">❓</span>
+      <p id="popupKind">機會卡</p>
+      <h2 id="popupTitle">卡牌事件</h2>
+      <div id="popupMessage">事件內容</div>
+      <button id="popupButton">繼續遊戲</button>
+    </div>
+  </div>
+
+  <div class="popup hidden" id="bossPopup" role="dialog" aria-modal="true" aria-labelledby="bossTitle">
+    <div class="popup-card">
+      <span class="popup-icon">👑</span>
+      <p>突發事件</p>
+      <h2 id="bossTitle">老闆突然出現</h2>
+      <div>每五回合會發生一次。請選擇你的行動。</div>
+      <div class="boss-actions">
+        <button data-choice="overtime">加班<br><small>+$450</small></button>
+        <button data-choice="rest">休息<br><small>+$150</small></button>
+        <button data-choice="slack">偷懶<br><small>-$300</small></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
